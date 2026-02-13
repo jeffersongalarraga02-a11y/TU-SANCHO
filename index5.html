@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Casi Algo 🖤</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #111, #000 80%);
+    font-family:'Segoe UI', sans-serif;
+    color:#fff;
+    text-align:center;
+}
+
+.card{
+    background: rgba(20,20,20,0.95);
+    padding:40px;
+    border-radius:20px;
+    box-shadow: 0 0 30px #ff0066;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#ff4da6;
+    text-shadow: 0 0 15px #ff0066;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#si{
+    background:#ff0066;
+    color:white;
+    box-shadow:0 0 15px #ff0066;
+}
+
+#no{
+    background:#222;
+    color:#bbb;
+    position:absolute;
+}
+
+#mensaje{
+    margin-top:20px;
+    min-height:24px;
+    color:#ff4d6d;
+}
+
+.heart{
+    position:absolute;
+    animation:flotar 5s linear infinite;
+    font-size:18px;
+    color:#ff0066;
+    opacity:0.7;
+}
+
+@keyframes flotar{
+    0%{ transform:translateY(100vh); opacity:0;}
+    20%{ opacity:1;}
+    100%{ transform:translateY(-10vh); opacity:0;}
+}
+
+.dark-emoji{
+    font-size:90px;
+    animation:brillar 1.5s infinite alternate;
+}
+
+@keyframes brillar{
+    from{ text-shadow:0 0 10px #ff0066;}
+    to{ text-shadow:0 0 40px #ff3399;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 NUESTRAS METAS -->
+<audio id="musica" loop>
+  <source src="https://youtu.be/BSAIzQJ40aQ?si=Q98mMbojv3am7M4H" type="audio/mpeg">
+</audio>
+
+
+<div class="card">
+    <h1>¿Quieres ser mi San Valentín? 🖤</h1>
+    <p>Construyamos nuestras metas juntos ✨</p>
+    <button id="si" onclick="aceptar()">Sí 💕</button>
+    <button id="no" onclick="rechazar()">No 💔</button>
+    <div id="mensaje"></div>
+</div>
+
+<script>
+let tamañoSi = 18;
+const musica = document.getElementById("musica");
+
+/* Activar música al primer click */
+document.body.addEventListener("click", () => {
+    musica.play();
+}, { once: true });
+
+function aceptar(){
+    musica.play();
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;background:black;color:#ff4da6;text-align:center;">
+        <div class="dark-emoji">😈🖤✨</div>
+        <h1 style="text-shadow:0 0 20px #ff0066;">Sabía que dirías que sí</h1>
+        <p style="font-size:22px;">Ahora empieza oficialmente nuestra historia... 🖤</p>
+    </div>`;
+}
+
+function rechazar(){
+    tamañoSi += 8;
+    const botonSi = document.getElementById("si");
+    botonSi.style.fontSize = tamañoSi + "px";
+    botonSi.style.padding = (tamañoSi/1.5) + "px";
+
+    moverBoton();
+    document.getElementById("mensaje").innerHTML = "El destino ya está escrito 🖤";
+}
+
+function moverBoton(){
+    const botonNo = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "🖤";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); },5000);
+}, 300);
+</script>
+
+</body>
+</html>
